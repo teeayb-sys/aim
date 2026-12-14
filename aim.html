@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>จัดการผู้ใช้งาน · AYB Construction Tracking</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+        <script src="/assets/js/ayb-boot.js?v=1787730031"></script>
+
+    <link rel="stylesheet" href="/assets/css/themify-icons.css?v=1787730027">
+    <link rel="stylesheet" href="/assets/css/ayb.css?v=1787730027">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237A9E9F'/><text x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
+</head>
+<body data-base-url="/index.php"
+      data-api-address="/index.php?r=%2Fapi%2Faddress"
+      data-api-search="/index.php?r=%2Fapi%2Fsearch">
+
+<div class="ayb-layout">
+
+    <aside class="ayb-sidebar" id="aybSidebar">
+    <div class="ayb-brand">
+        <div class="ayb-brand__mark">AYB</div>
+        <div class="ayb-brand__text">
+            <div class="ayb-brand__title">AYB Resort House</div>
+            <div class="ayb-brand__sub">ระบบติดตามงานก่อสร้าง</div>
+        </div>
+    </div>
+
+    <nav class="ayb-nav">
+
+                            <a class="ayb-nav__link ayb-nav__link--home"
+               href="/index.php">
+                <i class="ti-layout-grid2"></i>
+                <span>ภาพรวมโครงการ</span>
+            </a>
+        
+                
+                                            <div class="ayb-nav__section">ข้อมูลภายใน</div>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fcustomers">
+                    <i class="ti-user"></i>
+                    <span>ข้อมูลลูกค้า</span>
+                </a>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fvendors&amp;role=contractor">
+                    <i class="ti-briefcase"></i>
+                    <span>ข้อมูลผู้รับเหมา</span>
+                </a>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fvendors&amp;role=supplier">
+                    <i class="ti-truck"></i>
+                    <span>ข้อมูลผู้ขาย</span>
+                </a>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fmaterials">
+                    <i class="ti-package"></i>
+                    <span>ข้อมูลวัสดุ</span>
+                </a>
+                                                <a class="ayb-nav__link is-active"
+                   href="/index.php?r=%2Fusers">
+                    <i class="ti-id-badge"></i>
+                    <span>ข้อมูลพนักงาน</span>
+                </a>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fhouse-models">
+                    <i class="ti-home"></i>
+                    <span>แบบบ้านเสนอขาย</span>
+                </a>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Fmasters">
+                    <i class="ti-settings"></i>
+                    <span>การตั้งค่างานก่อสร้าง</span>
+                </a>
+                                                <div class="ayb-nav__section">ระบบ</div>
+                                                <a class="ayb-nav__link"
+                   href="/index.php?r=%2Faudit-log">
+                    <i class="ti-server"></i>
+                    <span>บันทึกการทำรายการ</span>
+                </a>
+                        </nav>
+</aside>
+
+    <div class="ayb-overlay" id="aybOverlay"></div>
+
+    <div class="ayb-main">
+        <header class="ayb-topbar">
+            <button type="button" class="ayb-burger" id="aybBurger"
+                    aria-label="ซ่อนเมนูหลัก" title="ซ่อนเมนูหลัก"
+                    aria-controls="aybSidebar" aria-expanded="true">
+                <i class="ti-menu"></i>
+            </button>
+
+            <h1 class="ayb-topbar__title">จัดการผู้ใช้งาน</h1>
+
+                        <div class="ayb-search" data-search>
+                <input type="search" class="ayb-input ayb-search__input" data-search-input
+                       placeholder="ค้นหาลูกค้า โครงการ ผู้รับเหมา หรือ WBS…"
+                       aria-label="ค้นหาทั้งระบบ" autocomplete="off">
+                <div class="ayb-search__panel" data-search-panel hidden></div>
+            </div>
+
+            <div class="ayb-topbar__spacer"></div>
+
+                            <span class="ayb-env-badge ayb-env-badge--local">local</span>
+            
+            <div class="ayb-user">
+    <button type="button" class="ayb-user__button" id="aybUserButton" aria-haspopup="true" aria-expanded="false">
+                    <span class="ayb-avatar">ผ</span>
+                <span class="ayb-user__name">
+            ผู้ดูแล ระบบ            <span class="ayb-user__role">ผู้จัดการ · ผู้ดูแลระบบ</span>
+        </span>
+    </button>
+
+    <div class="ayb-dropdown" id="aybUserMenu" role="menu">
+        <a class="ayb-dropdown__item" href="/index.php?r=%2Fprofile" role="menuitem">
+            <i class="ti-user"></i> โปรไฟล์ของฉัน
+        </a>
+        <a class="ayb-dropdown__item" href="/index.php?r=%2Fprofile%2Fpassword" role="menuitem">
+            <i class="ti-key"></i> เปลี่ยนรหัสผ่าน
+        </a>
+                            <a class="ayb-dropdown__item" href="/index.php?r=%2Fdashboard" role="menuitem">
+                <i class="ti-dashboard"></i> ภาพรวมระบบ
+            </a>
+                <div class="ayb-dropdown__divider"></div>
+        <form method="post" action="/index.php?r=%2Flogout">
+            <input type="hidden" name="_token" value="f6345cae01472e706775bce31b542d5387efc1a23b3d0b9779aeb900bf90dc3e">            <button type="submit" class="ayb-dropdown__item" role="menuitem">
+                <i class="ti-shift-right"></i> ออกจากระบบ
+            </button>
+        </form>
+    </div>
+</div>
+        </header>
+
+        <main class="ayb-content">
+            
+                                            <div class="ayb-default-pass" data-dismissible="ayb.warn.default-pass">
+                    <i class="ti-lock"></i>
+                    <div>
+                        <span class="ayb-default-pass__long">
+                            <strong>บัญชีนี้ยังใช้รหัสผ่านตั้งต้นของระบบอยู่</strong> —
+                            ระบบมีข้อมูลลูกค้าและพนักงานจำนวนมาก กรุณาเปลี่ยนรหัสผ่านทันที
+                        </span>
+                        <a class="ayb-default-pass__short" href="/index.php?r=%2Fprofile%2Fpassword">
+                            <strong>ยังใช้รหัสผ่านตั้งต้น</strong> — แตะเพื่อเปลี่ยน
+                        </a>
+                    </div>
+                    <a class="btn btn--primary btn--sm" href="/index.php?r=%2Fprofile%2Fpassword">
+                        เปลี่ยนรหัสผ่าน
+                    </a>
+                    <button type="button" class="ayb-default-pass__close" data-dismiss
+                            aria-label="ซ่อนคำเตือนนี้ไว้ 24 ชั่วโมง" title="ซ่อนไว้ 24 ชั่วโมง">✕</button>
+                </div>
+            
+            <form method="get" action="/index.php?r=%2Fusers" class="ayb-toolbar">
+            <input type="hidden" name="r" value="/users">
+    
+    <div class="ayb-field">
+        <label class="ayb-label" for="q">ค้นหา</label>
+        <input type="search" class="ayb-input" id="q" name="q" value="" placeholder="ชื่อ อีเมล หรือชื่อผู้ใช้งาน">
+    </div>
+
+    <div class="ayb-field" style="flex:0 1 260px">
+        <label class="ayb-label" for="department">หน่วยงาน</label>
+        <select class="ayb-select" id="department" name="department">
+            <option value="">ทุกหน่วยงาน</option>
+                            <option value="admin">ผู้ดูแลระบบ</option>
+                            <option value="executive">ฝ่ายบริหาร</option>
+                            <option value="construction_quality">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</option>
+                            <option value="finance">ฝ่ายบัญชีและการเงิน</option>
+                            <option value="architect_service">ฝ่ายสถาปัตย์และบริการลูกค้า</option>
+                            <option value="hr_purchasing">ฝ่ายทรัพยากรบุคคลและจัดซื้อ</option>
+                    </select>
+    </div>
+
+    <div class="ayb-field" style="flex:0 1 180px">
+        <label class="ayb-label" for="status">สถานะ</label>
+        <select class="ayb-select" id="status" name="status">
+            <option value="">ทุกสถานะ</option>
+                            <option value="active">ใช้งานได้</option>
+                            <option value="suspended">ระงับชั่วคราว</option>
+                            <option value="inactive">ปิดการใช้งาน</option>
+                    </select>
+    </div>
+
+    <div class="ayb-toolbar__actions">
+        <button type="submit" class="btn btn--neutral"><i class="ti-search"></i> ค้นหา</button>
+                    <a class="btn btn--primary" href="/index.php?r=%2Fusers%2Fcreate"><i class="ti-plus"></i> เพิ่มผู้ใช้งาน</a>
+            </div>
+</form>
+
+<div class="ayb-card">
+    <div class="ayb-card__header">
+        <div>
+            <h2 class="ayb-card__title">ผู้ใช้งานระบบ</h2>
+            <p class="ayb-card__subtitle">พบ 14 บัญชี</p>
+        </div>
+    </div>
+    <div class="ayb-card__body ayb-card__body--flush">
+                    <div class="ayb-table-wrap">
+                <table class="ayb-table ayb-table--cards">
+                    <thead>
+                    <tr>
+                        <th>ชื่อผู้ใช้งาน</th>
+                        <th>ชื่อ-นามสกุล</th>
+                        <th>หน่วยงาน</th>
+                        <th>ตำแหน่ง</th>
+                        <th>อีเมล</th>
+                        <th>สถานะ</th>
+                        <th>เข้าระบบล่าสุด</th>
+                        <th class="is-actions">จัดการ</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">admin</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ผู้ดูแล ระบบ</td>
+                            <td data-th="หน่วยงาน" class="text-small">ผู้ดูแลระบบ</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">admin@aybresorthouse.local</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">14 ธ.ค. 2569 20:16 น.</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0001">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0001">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">chitipat.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ชิติพัทธ์ บุญวาสนา</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">chitipat.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0005">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0005">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">pmsukhumvit18</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ณัฏฐ์ เอี่ยมยั่งยืน</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">pmsukhumvit18@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0035">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0035">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">projectoffice.ayb2</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ธุรการโครง -</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">projectoffice.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0030">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0030">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">adminsukhumvit18</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">วรรณวิศา พรมณี</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">aybadminsukhumvit18@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0037">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0037">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">fmsukhumvit18</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">สันติภาพ เลิศวทัญญู</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">fmsukhumvit18@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0036">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0036">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">snae.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">เสน่ห์ ช่างแต่ง</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายพัฒนาคุณภาพงานก่อสร้าง</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">snae.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0021">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0021">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">tee.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ธีร์ บุญวาสนา</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายบริหาร</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">tee.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0002">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0002">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">acfinance.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ฐาปนี ชูวงค์</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายบัญชีและการเงิน</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">acfinance.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0009">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0009">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">emp26</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ณภัสนันท์ รอดพ้น</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายบัญชีและการเงิน</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">-</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0023">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0023">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">admin.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ทิพยาภา บุญวาสนา</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายบัญชีและการเงิน</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">admin.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0006">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0006">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">aybhrd</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">ประภาวดี อิงคพัฒน์</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายบัญชีและการเงิน</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">aybhrd@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0003">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0003">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">purchase.ayb2</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">นภาพร สุทธิวิริยะกุล</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายทรัพยากรบุคคลและจัดซื้อ</td>
+                            <td data-th="ตำแหน่ง" class="text-small">พนักงาน</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">purchase.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0013">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0013">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                            <tr>
+                            <td data-th="ชื่อผู้ใช้งาน" class="mono">purchase.ayb</td>
+                            <td data-th="ชื่อ-นามสกุล" class="is-title fw-600">พิมพาพรรณ บุญวาสนา</td>
+                            <td data-th="หน่วยงาน" class="text-small">ฝ่ายทรัพยากรบุคคลและจัดซื้อ</td>
+                            <td data-th="ตำแหน่ง" class="text-small">ผู้จัดการ</td>
+                            <td data-th="อีเมล" class="is-hide-mobile text-small">purchase.ayb@gmail.com</td>
+                            <td data-th="สถานะ">
+                                <span class="badge badge--success">
+                                    ใช้งานได้                                </span>
+                            </td>
+                            <td data-th="เข้าระบบล่าสุด" class="is-hide-mobile text-small text-muted">-</td>
+                            <td data-th="จัดการ" class="is-actions">
+                                                                    <a class="btn btn--outline btn--sm" href="/index.php?r=%2Fusers%2Fedit&amp;id=USR-2026-0004">
+                                        <i class="ti-pencil"></i> แก้ไข
+                                    </a>
+                                                                                                    <a class="btn btn--neutral btn--sm" href="/index.php?r=%2Frevisions&amp;collection=users&amp;id=USR-2026-0004">
+                                        <i class="ti-time"></i>
+                                    </a>
+                                                            </td>
+                        </tr>
+                                        </tbody>
+                </table>
+            </div>
+            
+                <nav class="ayb-pager" aria-label="แบ่งหน้า">
+        <p class="ayb-pager__count">
+            แสดง <strong>1–14</strong>
+            จาก <strong>14</strong> คน        </p>
+
+            </nav>
+            </div>
+</div>
+        </main>
+
+        <footer class="ayb-footer">
+            <span>บริษัท เอวายบี รีสอร์ท เฮ้าส์ จำกัด</span>
+            <span>·</span>
+            <span>เวอร์ชัน 0.11.8</span>
+            <span>·</span>
+            <span>ฐานข้อมูล: JSON</span>
+        </footer>
+    </div>
+</div>
+
+<script src="/assets/js/ayb.js?v=1787730031"></script>
+</body>
+</html>
